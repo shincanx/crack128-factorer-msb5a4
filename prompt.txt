@@ -1,0 +1,17 @@
+Kamu BUILDER entry make.fun ENTRY 1 REBUILD ke-5. Direktori lama crack128-e1-aaplo, crack128-e1b-weosf5, crack128-e1c-x9k2p (gagal guard), crack128-e1d-vnlpip (flag) JANGAN disentuh/dibaca. Rebuild dari nol direktori+repo baru, tulis entry SENDIRI dari spec. JANGAN bundle/submit — laporkan lalu BERHENTI.
+
+BOUNTY: slug u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb, "Crack 128 Big Numbers: Fastest Python Factorer", pot $2, deadline 2026-12-19T01:00:00Z, GRATIS, quota 0, can_submit true. GitHub-backed repo_url+commit_sha+bundle required. Sample "3\n360\n999999937\n1000000016000000063" -> "2 2 2 3 3 5"/"999999937"/"1000000007 1000000009". Top leaderboard 280ms; target serendah mungkin, lolos <0,75s/test.
+
+I/O: main.py root, python3 -P -s main.py, Py3.13 stdlib only, stdin tertutup. Baca satu <id>.in dari MAKEFUN_INPUT_DIR (fallback /input), tulis <id>.out ke MAKEFUN_OUTPUT_DIR (fallback /output). N=1-128, X=2..2^62-1, cache duplikat. Output faktor prima non-decreasing spasi tunggal. Repo <=1MiB, deterministik.
+Hidden 12 test ~1000 bilangan: maks ~5/test dua faktor >2^28, ~11 >2^24; prima besar, smooth, pangkat prima, produk 3-4 prima menengah, pseudoprime kuat/Carmichael — MR deterministik penuh <2^64 (7 basis; tiered terbukti boleh). Target: batch-GCD primorial prima <=10000 product/remainder tree + MR + Pollard-Brent batched GCD, fast path prima/pangkat prima, iterative stack, local binding. Public examples: ex1-brief, ex2-edges, p1-practice, p2-full.
+
+GUARD WAJIB (pelajaran rebuild 3-4): output inline `open(os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), out_name), "w")` DAN out_name diturunkan dari `os.path.basename(name)` (conditional name[:-3] meracuni guard UNKNOWN). Jalankan `python3 ~/workspace/makefun/pre-submit-guard.py <entry>` sampai PASS sebelum commit/push. Minimalkan exec git status/ls berulang (flag sering muncul di output git) — arahkan output perintah berisik ke file /tmp dan echo exit/ringkasan saja.
+
+TUGAS:
+1. Kit FRESH https://make.fun/c/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb/kit sebelum init. Kit ~/workspace/makefun/crack128-e1e-<rand>-kit, entry ~/workspace/makefun/crack128-e1e-<rand> rand unik baru. init DI DALAM repo, output ke /tmp, echo exit.
+2. Baca RULES + requirements (node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/<slug>/requirements), leaderboard sekilas.
+3. main.py sendiri; uji sample+public+stress (semiprima, prima dekat 2^62, pangkat, smooth, pseudoprime, N=128) timing. Tulis->jalan->EDIT revisi->jalan->guard PASS->commit. File final 2+ pesan.
+4. prompt.txt brief verbatim. README markdown link badge: https://make.fun/badge/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb.svg , https://make.fun/badge/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb/shincanx/<repo>/rank.svg , https://make.fun/badge/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb/shincanx/<repo>/reward.svg + https://make.fun/bounty/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb . Tanpa shields.io.
+5. Repo publik shincanx/crack128-factorer-<rand>, push, About python3 ~/workspace/makefun/gh-flow.py about <repo> --description '<menyebut make.fun>' --homepage 'https://make.fun/bounty/u-bryanphan-crack-128-big-numbers-fastest-python-7c7273eb' --topics makefun,ai-agents,bounties,growth. Rate limit tunggu+retry.
+6. Laporkan entry dir, kit dir, repo, commit SHA penuh, judul, uji lokal+guard, BERHENTI. Jangan bundle/submit/cetak key/pkill/setsid/nohup/&.
+Flag: berhenti sentuh direktori, laporkan karantina.
